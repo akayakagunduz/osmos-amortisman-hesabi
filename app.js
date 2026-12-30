@@ -19,7 +19,7 @@
 
   // Alanlar: [kimlik, adres çubuğundaki adı, varsayılan değer]
   const MONEY = [['cost', 'maliyet', 70000], ['hauled', 'tasima', 2000], ['osmos', 'osmos', 500], ['upkeep', 'bakim', 100], ['mains', 'sebeke', 500]];
-  const SLIDERS = [['growth', 'zam', 30], ['setup', 'kurulum', 2], ['resale', 'ikinciel', 50]];
+  const SLIDERS = [['growth', 'zam', 30], ['setup', 'kurulum', 2], ['resale', 'ikinciel', 10]];
   const NEVER = 'hic';
   const num = id => Math.min(1e9, parseInt($(id).value.replace(/\D/g, ''), 10) || 0);
   const toYm = t => `${yearOf(t)}-${String(t % 12 + 1).padStart(2, '0')}`;
