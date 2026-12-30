@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <main class="wrap">
@@ -16,10 +16,18 @@
 <div class="calc">
   <form class="panel" aria-label="Varsayımlar" onsubmit="return false">
     <h2>Varsayımlar</h2>
-    <label class="ctl key"><span>Şebeke suyu ne zaman gelir? <output id="oArrive"></output></span><input type="range" id="arrive" min="0" max="60" step="1"><small><span id="aMin"></span><span id="aMax"></span></small></label>
+    <div class="when" id="when">
+      <label class="ctl key"><span>Şebeke suyu ne zaman gelir? <output id="oArrive"></output></span><input type="range" id="arrive" min="0" max="120" step="1"><small><span id="aMin"></span><span id="aMax"></span></small></label>
+      <div class="date">
+        <select id="arriveM" aria-label="Şebekenin geleceği ay"></select>
+        <select id="arriveY" aria-label="Şebekenin geleceği yıl"></select>
+      </div>
+      <label class="chk"><input type="checkbox" id="never"><span>Hiç gelmez</span></label>
+    </div>
     <label class="fld"><span>Daire başına osmos maliyeti</span><span class="box"><input type="text" inputmode="numeric" id="cost" autocomplete="off"><i>TL</i></span></label>
     <label class="fld"><span>Şu anki yaklaşık aylık su gideri</span><span class="box"><input type="text" inputmode="numeric" id="hauled" autocomplete="off"><i>TL</i></span><small>Taşıma su için daire başına ödenen.</small></label>
-    <label class="fld"><span>Osmos ile yaklaşık aylık su gideri</span><span class="box"><input type="text" inputmode="numeric" id="osmos" autocomplete="off"><i>TL</i></span><small>Elektrik, bakım ve filtre dahil.</small></label>
+    <label class="fld"><span>Osmos ile yaklaşık aylık su gideri</span><span class="box"><input type="text" inputmode="numeric" id="osmos" autocomplete="off"><i>TL</i></span><small>Elektrik ve işletme, bakım hariç.</small></label>
+    <label class="fld"><span>Osmos yaklaşık aylık bakım masrafı</span><span class="box"><input type="text" inputmode="numeric" id="upkeep" autocomplete="off"><i>TL</i></span><small>Filtre, membran ve servis için daire başına tahmin.</small></label>
     <label class="fld"><span>Şebeke gelince yaklaşık aylık su gideri</span><span class="box"><input type="text" inputmode="numeric" id="mains" autocomplete="off"><i>TL</i></span><small>Osmostan pahalı değilse şebeke gelince osmos kapatılır.</small></label>
     <label class="ctl"><span>Yıllık su zammı <output id="oGrowth"></output></span><input type="range" id="growth" min="0" max="100" step="5"><small><span>Zam yok</span><span>%100</span></small></label>
     <label class="ctl"><span>Kurulum süresi <output id="oSetup"></output></span><input type="range" id="setup" min="0" max="12" step="1"><small><span>Hemen</span><span>12 ay</span></small></label>
@@ -31,15 +39,15 @@
     </fieldset>
   </form>
   <section class="result" aria-label="Sonuç">
-    <div class="chart-head"><h2>Şebekenin geliş tarihine göre daire başına sonuç</h2><span class="keys"><span class="k loss">Zarar</span><span class="k gain">Kâr</span></span></div>
+    <div class="chart-head"><h2 id="chartTitle"></h2><span class="keys"><span class="k loss">Zarar</span><span class="k gain">Kâr</span></span></div>
     <div class="chart-box">
-      <svg id="chart" role="img" aria-label="Şebeke suyunun geldiği aya göre daire başına kâr ya da zarar. Değerler aşağıdaki tabloda."></svg>
+      <svg id="chart" role="img"></svg>
       <div class="tip" id="tip" hidden><b id="tipV"></b><span id="tipD"></span></div>
     </div>
     <details class="tbl">
       <summary>Tablo olarak göster</summary>
       <div class="scroll"><table>
-        <thead><tr><th>Şebekenin geldiği ay</th><th>Osmosun çalıştığı süre</th><th>Su tasarrufu</th><th>Daire başına sonuç</th></tr></thead>
+        <thead><tr><th id="thMonth"></th><th>Osmosun çalıştığı süre</th><th>Su tasarrufu</th><th>Daire başına sonuç</th></tr></thead>
         <tbody id="rows"></tbody>
       </table></div>
     </details>
@@ -49,9 +57,9 @@
       <div><dt>Osmosun bugünkü fiyatla aylık tasarrufu</dt><dd id="dMonthly"></dd></div>
       <div><dt>Şebeke gelene kadar çalışacağı süre</dt><dd id="dMonths"></dd></div>
       <div><dt>Osmos maliyeti</dt><dd id="dCost"></dd></div>
-      <div><dt>Bu sürede su tasarrufu</dt><dd id="dSaving"></dd></div>
+      <div><dt id="tSaving"></dt><dd id="dSaving"></dd></div>
       <div><dt>İkinci el satış</dt><dd id="dSale"></dd></div>
-      <div class="sum"><dt>Daire başına sonuç</dt><dd id="dNet"></dd></div>
+      <div class="sum"><dt id="tNet"></dt><dd id="dNet"></dd></div>
     </dl>
     <p class="verdict" id="verdict"></p>
     <p class="sub" id="sub"></p>
@@ -60,7 +68,7 @@
   </section>
 </div>
 </main>
-<script src="model.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="model.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

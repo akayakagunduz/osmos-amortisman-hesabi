@@ -19,7 +19,11 @@ input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid
 output,dd,td{font-variant-numeric:tabular-nums}output{white-space:nowrap;font-weight:600}
 .ctl small{display:flex;justify-content:space-between;color:var(--mute);font-size:.82rem;line-height:1;margin-top:-2px}
 input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--water)}
-.key{margin-bottom:18px}.key output{color:var(--water)}
+.key{margin-bottom:6px}.key output{color:var(--water)}
+.when{margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.when.off input[type=range],.when.off select{opacity:.4}
+.chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:500;cursor:pointer;width:fit-content}
+.chk input{width:20px;height:20px;margin:0;accent-color:var(--water)}
 /* grafik */
 .chart-head{display:flex;gap:6px 16px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin:0 0 8px}
 .keys{display:flex;gap:14px;color:var(--mute);font-size:.92rem}
