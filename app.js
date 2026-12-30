@@ -18,7 +18,7 @@
   };
 
   // Alanlar: [kimlik, adres çubuğundaki adı, varsayılan değer]
-  const MONEY = [['cost', 'maliyet', 70000], ['hauled', 'tasima', 2000], ['upkeep', 'bakim', 200], ['mains', 'sebeke', 500]];
+  const MONEY = [['cost', 'maliyet', 70000], ['hauled', 'tasima', 2000], ['upkeep', 'bakim', 1000], ['mains', 'sebeke', 500]];
   const SLIDERS = [['growth', 'zam', 30], ['setup', 'kurulum', 6], ['resale', 'ikinciel', 10]];
   const NEVER = 'hic';
   const num = id => Math.min(1e9, parseInt($(id).value.replace(/\D/g, ''), 10) || 0);
