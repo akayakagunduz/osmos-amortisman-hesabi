@@ -197,18 +197,6 @@
   });
   for (const [id] of MONEY) $(id).addEventListener('change', () => { $(id).value = fmt(num(id)); });
 
-  $('copy').addEventListener('click', async () => {
-    save(); // bağlantı bu senaryoyu açsın
-    const text = ['verdict', 'sub', 'even', 'note'].map($).filter(p => !p.hidden).map(p => p.textContent).join('\n\n') + '\n\n' + location.href;
-    let ok = true;
-    try { await navigator.clipboard.writeText(text); } catch {
-      const ta = document.body.appendChild(Object.assign(document.createElement('textarea'), { value: text }));
-      ta.select(); ok = document.execCommand('copy'); ta.remove();
-    }
-    $('copy').textContent = ok ? 'Kopyalandı' : 'Kopyalanamadı';
-    setTimeout(() => { $('copy').textContent = 'Sonucu kopyala'; }, 1800);
-  });
-
   placeArrival();
   render();
 })();

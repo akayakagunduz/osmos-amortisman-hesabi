@@ -8,22 +8,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <main class="wrap">
-<header class="head">
-  <h1>Osmos kendini amorti eder mi?</h1>
-  <p>Şebeke suyunun geleceği tarihi seçin, osmos yatırımının daire başına kârını ya da zararını görün.</p>
-</header>
+<h1>Osmos amortisman hesabı</h1>
 <div class="calc">
   <section class="result" aria-label="Sonuç">
-    <label class="ctl key"><span>Şebeke suyu ne zaman gelir? <output id="oArrive"></output></span><input type="range" id="arrive" min="0" max="60" step="1"><small><span id="aMin"></span><span id="aMax"></span></small></label>
     <p class="verdict" id="verdict"></p>
     <p class="sub" id="sub"></p>
     <p class="sub" id="even"></p>
     <p class="sub" id="note" hidden></p>
-    <button id="copy" type="button">Sonucu kopyala</button>
 
     <div class="chart-head"><h2>Şebekenin geliş tarihine göre daire başına sonuç</h2><span class="keys"><span class="k loss">Zarar</span><span class="k gain">Kâr</span></span></div>
     <div class="chart-box">
@@ -51,6 +46,7 @@
 
   <form class="panel" aria-label="Varsayımlar" onsubmit="return false">
     <h2>Varsayımlar</h2>
+    <label class="ctl key"><span>Şebeke suyu ne zaman gelir? <output id="oArrive"></output></span><input type="range" id="arrive" min="0" max="60" step="1"><small><span id="aMin"></span><span id="aMax"></span></small></label>
     <label class="fld"><span>Daire başına osmos maliyeti</span><span class="box"><input type="text" inputmode="numeric" id="cost" autocomplete="off"><i>TL</i></span></label>
     <label class="fld"><span>Şu anki aylık su gideri</span><span class="box"><input type="text" inputmode="numeric" id="hauled" autocomplete="off"><i>TL</i></span><small>Taşıma su için daire başına ödenen.</small></label>
     <label class="fld"><span>Osmos ile aylık su gideri</span><span class="box"><input type="text" inputmode="numeric" id="osmos" autocomplete="off"><i>TL</i></span><small>Elektrik, bakım ve filtre dahil.</small></label>
@@ -67,6 +63,7 @@
 </div>
 
 <section class="how">
+  <p class="lead">Bu sayfa, şebeke suyunun geleceği tarihe göre osmos yatırımının daire başına kârını ya da zararını hesaplar. Tarihi ve varsayımları değiştirdikçe sonuç güncellenir.</p>
   <h2>Hesap nasıl yapılıyor?</h2>
   <ul>
     <li>Aylık tasarruf, şu anki su gideri ile osmoslu su gideri arasındaki farktır.</li>
@@ -77,7 +74,7 @@
   </ul>
 </section>
 </main>
-<script src="model.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="model.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
