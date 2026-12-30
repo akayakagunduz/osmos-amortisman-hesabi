@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <main class="wrap">
@@ -27,10 +27,9 @@
     <label class="fld"><span>Daire başına osmos maliyeti</span><span class="box"><input type="text" inputmode="numeric" id="cost" autocomplete="off"><i>TL</i></span></label>
     <label class="fld"><span>Şu anki yaklaşık aylık su gideri</span><span class="box"><input type="text" inputmode="numeric" id="hauled" autocomplete="off"><i>TL</i></span><small>Taşıma su için daire başına ödenen.</small></label>
     <label class="ctl"><span>Yıllık su zammı <output id="oGrowth"></output></span><input type="range" id="growth" min="0" max="100" step="5"><small><span>Zam yok</span><span>%100</span></small></label>
-    <label class="fld"><span>Osmos ile yaklaşık aylık su gideri</span><span class="box"><input type="text" inputmode="numeric" id="osmos" autocomplete="off"><i>TL</i></span><small>Elektrik ve işletme, bakım hariç.</small></label>
     <label class="fld"><span>Osmos yaklaşık aylık bakım masrafı</span><span class="box"><input type="text" inputmode="numeric" id="upkeep" autocomplete="off"><i>TL</i></span><small>Filtre, membran ve servis için daire başına tahmin.</small></label>
-    <label class="fld"><span>Şebeke gelince yaklaşık aylık su gideri</span><span class="box"><input type="text" inputmode="numeric" id="mains" autocomplete="off"><i>TL</i></span><small>Osmostan pahalı değilse şebeke gelince osmos kapatılır.</small></label>
-    <label class="ctl"><span>Kurulum süresi <output id="oSetup"></output></span><input type="range" id="setup" min="0" max="12" step="1"><small><span>Hemen</span><span>12 ay</span></small></label>
+    <label class="fld"><span>Şebeke gelince yaklaşık aylık su gideri</span><span class="box"><input type="text" inputmode="numeric" id="mains" autocomplete="off"><i>TL</i></span><small>Bakım masrafından düşükse şebeke gelince osmos kapatılır.</small></label>
+    <label class="ctl"><span>Kurulum süresi <output id="oSetup"></output></span><input type="range" id="setup" min="0" max="12" step="1"><small><span>Hemen</span><span>12 ay</span></small><small class="hint">Site denize sıfır olmadığı için 6 ay varsayıldı.</small></label>
     <label class="ctl"><span>İkinci el satış değeri <output id="oResale"></output></span><input type="range" id="resale" min="0" max="100" step="5"><small><span>Satılamaz</span><span>Aldığı fiyata</span></small></label>
     <fieldset class="date">
       <legend>Osmos kararının verildiği ay</legend>
@@ -68,7 +67,7 @@
   </section>
 </div>
 </main>
-<script src="model.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="model.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

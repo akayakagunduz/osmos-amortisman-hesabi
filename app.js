@@ -18,8 +18,8 @@
   };
 
   // Alanlar: [kimlik, adres çubuğundaki adı, varsayılan değer]
-  const MONEY = [['cost', 'maliyet', 70000], ['hauled', 'tasima', 2000], ['osmos', 'osmos', 500], ['upkeep', 'bakim', 100], ['mains', 'sebeke', 500]];
-  const SLIDERS = [['growth', 'zam', 30], ['setup', 'kurulum', 2], ['resale', 'ikinciel', 10]];
+  const MONEY = [['cost', 'maliyet', 70000], ['hauled', 'tasima', 2000], ['upkeep', 'bakim', 200], ['mains', 'sebeke', 500]];
+  const SLIDERS = [['growth', 'zam', 30], ['setup', 'kurulum', 6], ['resale', 'ikinciel', 10]];
   const NEVER = 'hic';
   const num = id => Math.min(1e9, parseInt($(id).value.replace(/\D/g, ''), 10) || 0);
   const toYm = t => `${yearOf(t)}-${String(t % 12 + 1).padStart(2, '0')}`;
@@ -65,8 +65,8 @@
   let cfg, n, never, series, even, mark, span = 60, hover = null, drag = null, geo = { l: 0, w: 1 };
 
   function render() {
-    // Modelde osmosun aylık gideri su gideri ile bakım masrafının toplamıdır
-    cfg = { cost: num('cost'), hauled: num('hauled'), osmos: num('osmos') + num('upkeep'), mains: num('mains'), growth: $('growth').value / 100, setup: +$('setup').value, resale: $('resale').value / 100 };
+    // Osmosun aylık gideri yalnızca bakım masrafıdır
+    cfg = { cost: num('cost'), hauled: num('hauled'), osmos: num('upkeep'), mains: num('mains'), growth: $('growth').value / 100, setup: +$('setup').value, resale: $('resale').value / 100 };
     n = arrival - start; never = $('never').checked;
     // Şebeke gelmezse sistem satılmaz; grafik ve tablo o zaman satışsız durumu gösterir
     series = Array.from({ length: MAX + 1 }, (_, i) => outcome(cfg, i, never ? 0 : cfg.resale));
@@ -107,7 +107,7 @@
       : net > 0 ? `Şebeke suyu ${when} gelirse osmos kendini amorti eder, daire başına kâr <b class="gain">${tl(net)}</b>.`
       : `Şebeke suyu ${when} gelirse osmos tam başa baş çıkar.`;
 
-    const sub = [cfg.hauled <= cfg.osmos ? 'Osmoslu su bakımıyla birlikte taşıma sudan ucuz olmadığı için tasarruf yok.'
+    const sub = [cfg.hauled <= cfg.osmos ? 'Bakım masrafı şu anki su giderinden düşük olmadığı için tasarruf yok.'
       : !r.months ? 'Kurulum bitmeden şebeke gelmiş olur, osmos hiç çalışmaz.'
       : `Osmos <b>${r.months} ay</b> çalışır ve <b>${tl(r.saving)}</b> tasarruf ettirir.`];
     if (r.sale > 0) sub.push(`Bu hesap sistemin ikinci elde <b>${tl(r.sale)}</b> karşılığında satıldığını varsayar. Satılamazsa ${bare ? `daire başına ${word(bare)} <b>${tl(bare)}</b>` : 'osmos başa baş çıkar'}.`);
@@ -121,7 +121,7 @@
 
     const kept = cfg.osmos < cfg.mains ? payoffIfKept(cfg, n) : null;
     $('note').hidden = kept === null || kept <= n;
-    if (!$('note').hidden) $('note').innerHTML = `Osmos bakımıyla birlikte şebeke suyundan ucuz olduğu için sistem satılmayıp çalıştırılabilir. O zaman <b>${label(start + kept)}</b> itibarıyla kendini amorti eder.`;
+    if (!$('note').hidden) $('note').innerHTML = `Osmosun bakım masrafı şebeke suyu giderinden düşük olduğu için sistem satılmayıp çalıştırılabilir. O zaman <b>${label(start + kept)}</b> itibarıyla kendini amorti eder.`;
 
     $('dMonths').textContent = r.months + ' ay';
     $('tSaving').textContent = 'Bu sürede su tasarrufu'; $('dSaving').textContent = signed(r.saving);
@@ -134,7 +134,7 @@
     const r = outcome(cfg, MAX, 0), net = Math.round(r.net), end = start + evenBare;
     $('verdict').innerHTML = evenBare === null ? 'Şebeke suyu <b>hiç gelmese bile</b> osmos kendini amorti etmez.'
       : `Şebeke suyu <b>hiç gelmezse</b> osmos <b class="gain">${label(end)}${suffix(yearOf(end))}</b> kendini amorti eder.`;
-    $('sub').innerHTML = (evenBare === null ? (cfg.hauled <= cfg.osmos ? 'Osmoslu su bakımıyla birlikte taşıma sudan ucuz olmadığı için tasarruf yok.' : 'Tasarruf 50 yılda bile maliyeti karşılamıyor.')
+    $('sub').innerHTML = (evenBare === null ? (cfg.hauled <= cfg.osmos ? 'Bakım masrafı şu anki su giderinden düşük olmadığı için tasarruf yok.' : 'Tasarruf 50 yılda bile maliyeti karşılamıyor.')
       : `Yatırımın çıkması <b>${evenBare} ay</b> sürer, sonrası kârdır.`)
       + ` 10 yıl sonunda daire başına ${word(net)} <b>${tl(net)}</b>.` + (cfg.resale ? ' Sistem satılmadığı için ikinci el değeri hesapta yok.' : '');
     $('even').hidden = $('note').hidden = true;

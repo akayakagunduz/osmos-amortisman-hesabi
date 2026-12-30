@@ -19,6 +19,7 @@ input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid
 output,dd,td{font-variant-numeric:tabular-nums}output{white-space:nowrap;font-weight:600}
 .ctl small{display:flex;justify-content:space-between;color:var(--mute);font-size:.82rem;line-height:1;margin-top:-2px}
 input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--water)}
+.ctl .hint{display:block;font-size:.85rem;line-height:1.3;margin-top:6px}
 .key{margin-bottom:6px}.key output{color:var(--water)}
 .when{margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .when.off input[type=range],.when.off select{opacity:.4}
