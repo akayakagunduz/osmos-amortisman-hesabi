@@ -36,7 +36,7 @@
 
   const today = new Date(), thisMonth = today.getFullYear() * 12 + today.getMonth();
   const DEC27 = 2027 * 12 + 11; // belediyenin söz verdiği yılın son ayı
-  let start = parseYm(saved.get('karar')) ?? thisMonth;
+  let start = parseYm(saved.get('karar')) ?? 2027 * 12; // varsayılan karar ayı Ocak 2027
   let arrival = parseYm(saved.get('gelis')) ?? (start < DEC27 ? DEC27 : start + 12);
   $('never').checked = saved.get('gelis') === NEVER;
 
